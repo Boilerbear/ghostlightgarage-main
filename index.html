@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ghostlight Garage — Vintage & Collectible Automotive Parts</title>
+  <meta name="description" content="Ghostlight Garage — curated vintage & collectible automotive parts. Visit our eBay store for full inventory." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Tiny Slider (carousel) - kept in case you want to reuse later -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.4/tiny-slider.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.4/min/tiny-slider.js" defer></script>
+
+  <!-- Lenis + GSAP for smooth scrolling & reveal (optional but included) -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.2.5/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+  <style>
+    /* ---------- Reset & theme ---------- */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+    :root{
+      --bg:#0c0b0a;
+      --card:#131212;
+      --accent:#cfae80;
+      --muted:#b59f87;
+      --glass: rgba(255,255,255,0.03);
+      --radius:16px;
+      --maxw:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Poppins', sans;
+      background:var(--bg);
+      color:#eae7e2;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+    .container{max-width:var(--maxw); margin:0 auto; padding:20px 18px}
+
+    /* ---------- Header ---------- */
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:18px;
+      padding:14px 18px;
+      position:sticky;
+      top:0;
+      background:linear-gradient(180deg, rgba(12,11,10,0.88), rgba(12,11,10,0.75));
+      z-index:999;
+      backdrop-filter: blur(6px);
+    }
+
+    .brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}
+    .logo-wrap{
+      width:110px;
+      height:auto;
+      border-radius:14px;
+      background:var(--glass);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:8px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.6), inset 0 -2px 6px rgba(0,0,0,0.18);
+    }
+    .logo-wrap img{max-width:100%; max-height:72px; display:block; border-radius:8px}
+    .brand h1{margin:0;font-family:'Playfair Display',serif;font-weight:700;letter-spacing:1px;font-size:18px;color:var(--accent)}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav{display:flex;gap:10px;align-items:center}
+    nav a{color:var(--muted); text-decoration:none; font-size:14px; margin-left:10px}
+    .btn{display:inline-flex;gap:10px;align-items:center;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);text-decoration:none;color:var(--accent);font-weight:600;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03))}
+
+   
+    /* ---------- Shipping icons ---------- */
+    .shipping{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+    .shipping img{width:92px;height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,0.6))}
+
+    /* ---------- Product big card (optional) ---------- */
+    .product-wrap{width:100%; margin:20px 0; display:flex; justify-content:center}
+    .product-card{width:94vw; max-width:1200px; border-radius:18px; padding:18px; background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.06)); box-shadow:0 24px 80px rgba(0,0,0,0.65); display:flex; gap:18px; align-items:center}
+    @media (max-width:900px){ .product-card{flex-direction:column;padding:12px} }
+    .product-media{flex:0 0 48%; min-width:260px}
+    .product-media img{width:100%; height:420px; max-height:70vh; object-fit:cover; border-radius:12px}
+    .product-info{flex:1;padding-right:6px;min-width:240px}
+    .product-info h3{font-family:'Playfair Display',serif;margin:0 0 8px;color:var(--accent);font-size:22px}
+    .price{font-size:20px;font-weight:700;margin:8px 0;color:#ffd9b6}
+
+    /* ---------- Static Latest Arrivals Grid (replaces the old carousel) ---------- */
+    .latest-section{padding:30px 0}
+    .latest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .slide-card { 
+      background:var(--card); 
+      padding:14px; 
+      border-radius:12px; 
+      box-shadow:0 12px 40px rgba(0,0,0,0.6); 
+      overflow:hidden; 
+      display:flex; 
+      flex-direction:column; 
+      gap:10px; 
+      height:100%;
+      text-decoration: none;
+      color: inherit;
+    }
+    .slide-card img{width:100%; height:180px; object-fit:cover; border-radius:8px}
+    .slide-card h4{margin:0;color:var(--accent); font-size:15px; line-height:1.15}
+    .slide-card p{margin:0;color:var(--muted);font-size:13px}
+
+    /* ---------- Testimonials ---------- */
+    .testimonial-card {
+      background:var(--card);
+      padding:20px;
+      border-radius:12px;
+      box-shadow:0 12px 40px rgba(0,0,0,0.6);
+      height:100%;
+      display:flex;
+      flex-direction:column;
+    }
+    .testimonial-card blockquote {
+      margin:0 0 16px;
+      font-style:italic;
+      color:#eae7e2;
+      line-height:1.5;
+    }
+    .testimonial-card .author {
+      margin-top:auto;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* ---------- Footer / trust ---------- */
+    .trust{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .badge{background:rgba(255,255,255,0.02);padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600;border:1px solid rgba(255,255,255,0.02)}
+    footer{margin-top:20px;padding:18px 0;color:var(--muted);text-align:center;font-size:13px}
+
+    /* ---------- helpers ---------- */
+    .muted{color:var(--muted)}
+    .fade-in{opacity:0;transform:translateY(8px)}
+    .small{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="logo-wrap">
+        <img src="images\logo.png" alt="Ghostlight Garage logo" style="max-width:100%;max-height:72px">
+      </span>
+      <div>
+        <div style="font-family:'Playfair Display',serif;color:var(--accent);font-weight:700;font-size:18px">Ghostlight Garage</div>
+        <div style="font-size:12px;color:var(--muted)">Vintage, collectible, sometimes practical</div>
+      </div>
+    </div>
+
+  </header>
+
+  <main class="container">
+
+    <section>
+        <div class="header">
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h3>About Ghostlight Garage</h3>
+      <p class="muted">Ghostlight Garage sources and sells vintage items. Each part is inspected, photographed, and cleaned when needed. If it’s listed, it’s ship-ready from Kansas.</p>
+
+      <div style="display:flex;gap:16px;margin-top:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:200px">
+          <h4 style="margin:0;color:var(--accent)">Why buy from us?</h4>
+          <p class="muted">Clear photos, honest descriptions, and secure packaging.</p>
+        </div>
+        <div style="min-width:200px">
+          <h4 style="margin:0;color:var(--accent)">Where we ship</h4>
+          <p class="muted">USPS / UPS / FedEx — insured shipping available. Typical dispatch: 1 business day.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATEST ARRIVALS / FEATURED ITEMS - STATIC GRID (eBay now blocks RSS, so this is reliable and fast) -->
+    <section class="latest-section">
+      <h3 style="margin-bottom:8px">Latest Arrivals • Fresh from the Garage</h3>
+      <div class="latest-grid">
+
+        <!-- CARD 1 - REPLACE WITH YOUR ACTUAL LISTING -->
+        <a href="https://www.ebay.com/itm/298217199003?epid=28032238643&itmmeta=01KPH8TYVT6WANFKYSAKYKQXQY&hash=item456f21559b:g:o1AAAeSwgAxp2w8f" target="_blank" rel="noopener" class="slide-card">
+          <img src="https://i.ebayimg.com/images/g/o1AAAeSwgAxp2w8f/s-l1600.webp" alt="Latest Arrival">
+          <h4>Cutco 18 Slot Wooden Knife Block Angled Oak Countertop Storage Holder</h4>
+          <p class="small">Tap to view on eBay • Ships from Kansas in 1 business day</p>
+        </a>
+
+        <!-- CARD 2 - REPLACE WITH YOUR ACTUAL LISTING -->
+        <a href="https://www.ebay.com/itm/298145633419?itmmeta=01KPH8TYVT5SD573SNNA440X1Z&hash=item456add548b:g:ZPUAAeSwY6BpmUIA" target="_blank" rel="noopener" class="slide-card">
+          <img src="https://i.ebayimg.com/images/g/ZPUAAeSwY6BpmUIA/s-l1600.webp" alt="Latest Arrival">
+          <h4>Vintage Franklin Covey Riverwood Leather Messenger Briefcase Bag Brown Classic</h4>
+          <p class="small">Tap to view on eBay • Ships from Kansas in 1 business day</p>
+        </a>
+
+        <!-- CARD 3 - REPLACE WITH YOUR ACTUAL LISTING -->
+        <a href="https://www.ebay.com/itm/298145390243?itmmeta=01KPH8TYVVS39RV8BZH81QCK4Y&hash=item456ad99ea3:g:JuUAAeSwIIFpvfJI" target="_blank" rel="noopener" class="slide-card">
+          <img src="https://i.ebayimg.com/images/g/JuUAAeSwIIFpvfJI/s-l1600.webp" alt="Latest Arrival">
+          <h4>Vtg 90s Miami Dolphins Starter NFL Proline Pullover Hooded Jacket Mens Size L</h4>
+          <p class="small">Tap to view on eBay • Ships from Kansas in 1 business day</p>
+        </a>
+
+        <!-- CARD 4 - REPLACE WITH YOUR ACTUAL LISTING -->
+        <a href="https://www.ebay.com/itm/298190774116?itmmeta=01KPH8ZYCEXTBHG5J6799WCRN2&hash=item456d8e1f64:g:k9MAAeSwjb1p0WR5" target="_blank" rel="noopener" class="slide-card">
+          <img src="https://i.ebayimg.com/images/g/k9MAAeSwjb1p0WR5/s-l1600.webp" alt="Latest Arrival">
+          <h4>Johnston & Murphy Copeland Chukka Boots Mens 12 Brown Leather Sheepskin Lined</h4>
+          <p class="small">Tap to view on eBay • Ships from Kansas in 1 business day</p>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS (real eBay reviews only) -->
+    <section id="testimonials" style="padding:30px 0">
+      <h3 style="margin-bottom:16px">Real eBay Customer Reviews</h3>
+      <p class="muted" style="margin-bottom:20px">99.9% positive feedback • 755 reviews • Pulled directly from our eBay seller profile</p>
+      
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px">
+        
+        <!-- Real Review 1 -->
+        <div class="testimonial-card">
+          <blockquote>“Highly recommend this Seller! I ordered this Jack in box toy for my disabled sister to replace the one she had as a child. The shipping was fast and I even messaged the seller and they were so helpful/reassuring. It was neatly packaged and protected. The toy was just as described and was an amazing value for the toy. 5 STARS!!!!”</blockquote>
+          <div class="author">— o***t • Past 6 months</div>
+        </div>
+
+        <!-- Real Review 2 -->
+        <div class="testimonial-card">
+          <blockquote>“Great seller mi got just what I wanted and contacted with me great I’d buy anytime from this seller thanks it was as described at cheap price and great quality Packed bet well and arrived quick in perfect condition”</blockquote>
+          <div class="author">— r***n • Past 6 months</div>
+        </div>
+
+        <!-- Real Review 3 -->
+        <div class="testimonial-card">
+          <blockquote>“The item was securely packaged and arrived quickly, exactly as described. Can't beat the value, I highly recommend this seller!”</blockquote>
+          <div class="author">— t***k • Past month</div>
+        </div>
+
+        <!-- Real Review 4 -->
+        <div class="testimonial-card">
+          <blockquote>“Arrived Fast, Wrapped in bubble Wrap. It works out of the box like advertised and it was an absolute steal for what it was priced at. I will be watching this vendor for any other Tech Bargins”</blockquote>
+          <div class="author">— t***i • Past month</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h3>Contact & Trust</h3>
+      <div class="trust" style="margin-top:8px">
+        <div class="badge">eBay: <strong>ghostlightgarage</strong></div>
+        <div class="badge">Top Rated Seller</div>
+        <div class="badge">Dispatch: 1 business day</div>
+      </div>
+
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px">
+        <div style="flex:1;min-width:200px">
+          <p class="muted">Email: <a href="mailto:jamesalanharris@gmail.com" style="color:var(--accent);text-decoration:none">jamesalanharris@gmail.com</a></p>
+          <p class="muted">Prefer eBay messages? Use the "Contact seller" link on any listing.</p>
+        </div>
+        <div style="min-width:220px">
+          <a class="btn" href="https://www.ebay.com/str/ghostlightgarage" target="_blank" rel="noopener">Visit Full eBay Store</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div style="max-width:var(--maxw);margin:0 auto;padding:18px 20px;color:var(--muted);text-align:center">
+      © <span id="year"></span> Ghostlight Garage • Curated in Kansas • <span class="muted">Built with ❤️</span>
+    </div>
+  </footer>
+
+  <!-- BEGIN INLINE SCRIPTS -->
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <script>
+  // ---- Smooth scroll + reveal (Lenis + GSAP) ----
+  window.addEventListener('load', () => {
+    try {
+      const lenis = new Lenis({ duration: 1.0, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smooth: true, direction: 'vertical', gestureDirection: 'vertical', smoothTouch: true });
+      function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray('.fade-in').forEach((el, i) => {
+        gsap.fromTo(el, {autoAlpha:0, y:16}, {duration:0.8, autoAlpha:1, y:0, ease:'power3.out', delay:i*0.04, scrollTrigger:{trigger:el,start:'top 90%'}});
+      });
+    } catch(e){ /* libs maybe not loaded yet in weird envs */ }
+  });
+  </script>
+
+  <!-- END INLINE SCRIPTS -->
+</body>
+</html>
